@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Adeline Palmerston</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .resume-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .resume-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .resume-image-container {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+        
+        .resume-image-wrapper {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            border: 1px solid #eee;
+            background-color: #f9f9f9;
+            overflow: hidden;
+            position: relative;
+            min-height: 500px;
+        }
+        
+        #resumeImage {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .resume-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .resume-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .detail-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .detail-card h3 {
+            color: #3498db;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f8ff;
+        }
+        
+        .experience-item, .education-item, .skill-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .experience-item:last-child, .education-item:last-child, .skill-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .date {
+            color: #3498db;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .item-title {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .item-subtitle {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .skill-level {
+            height: 100%;
+            background-color: #3498db;
+            border-radius: 4px;
+        }
+        
+        .resume-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .zoom-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .resume-image-container {
+                padding: 1rem;
+            }
+            
+            .resume-image-wrapper {
+                min-height: 300px;
+            }
+            
+            .resume-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .resume-controls .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .resume-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .resume-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Loading animation */
+        .loading-spinner {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Adeline Palmerston</a>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Me</a></li>
+                <li><a href="skills.html" class="nav-link">Skills</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="resume.html" class="nav-link active">Resume</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="resume-header">
+            <h2 class="section-title">My Resume</h2>
+            <p>Professional Experience & Qualifications</p>
+        </div>
+        
+        <!-- Resume Stats -->
+        <div class="resume-stats">
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+    
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Clear Insights</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5+</div>
+                <div class="stat-label">Technologies</div>
+            </div>
+        </div>
+        
+        <!-- Resume Image Section -->
+        <div class="resume-image-container">
+            <div class="resume-image-wrapper">
+                <div class="loading-spinner" id="loadingSpinner">
+                    <div class="spinner"></div>
+                </div>
+                <div class="zoom-indicator" id="zoomIndicator">100%</div>
+                <img src="resume-image.jpg" alt="Adeline Palmerston's Resume" id="resumeImage" onload="imageLoaded()" onerror="imageError()">
+            </div>
+            
+            <div class="resume-controls">
+                <button class="btn" onclick="zoomIn()">
+                    <i class="fas fa-search-plus"></i> Zoom In
+                </button>
+                <button class="btn" onclick="zoomOut()">
+                    <i class="fas fa-search-minus"></i> Zoom Out
+                </button>
+                <button class="btn" onclick="resetZoom()">
+                    <i class="fas fa-expand-arrows-alt"></i> Reset Zoom
+                </button>
+                <button class="btn" onclick="downloadResume()">
+                    <i class="fas fa-download"></i> Download Resume
+                </button>
+                <button class="btn" onclick="printResume()">
+                    <i class="fas fa-print"></i> Print Resume
+                </button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                <p><i class="fas fa-info-circle"></i> Tip: Use zoom controls or scroll over the resume image to zoom in/out</p>
+            </div>
+        </div>
+        
+        <!-- Resume Details Section -->
+        <div class="resume-details">
+            <div class="detail-card">
+                <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+                
+                <div class="experience-item">
+                    <div class="date">2023</div>
+                    <div class="item-title">Frontend Developer as Intern</div>
+                    <div class="item-subtitle">Cloud Logic Solutions, Pondicherry</div>
+                    <p>Creating responsive web applications. Implemented modern frameworks and improved skills.</p>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="date">2024</div>
+                    <div class="item-title">Web Developer</div>
+                    <div class="item-subtitle">Software Logic Solutions, Pondicherry</div>
+                    <p>Developed a responsive website with backend Connections/p>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="date">2025</div>
+                    <div class="item-title">Frontend Developer Intern</div>
+                    <div class="item-subtitle">ESales, Pondicherry</div>
+                    <p>Developed web applications using Python. Implemented SEO best practices.</p>
+                </div>
+            </div>
+            
+            <div class="detail-card">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                
+                <div class="education-item">
+                    <div class="date">2023 - 2026</div>
+                    <div class="item-title">Bachelor of Computer Application/div>
+                    <div class="item-subtitle">Theivanai Ammal College For Women, Villupuram.</div>
+                    <p>CGPA of 7.71. Specialized in Web Technologies and Human-Computer Interaction.</p>
+                </div>
+                
+                
+            <div class="detail-card">
+                <h3><i class="fas fa-star"></i> Key Skills</h3>
+                
+                <div class="skill-item">
+                    <div class="item-title">Frontend Technologies</div>
+                    <p>HTML5, CSS3, JavaScript (ES6+), Python</p>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 96%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="item-title">Backend & Databases</div>
+                    <p>MongoDB, REST APIs, MySQL</p>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 88%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="item-title">Tools & DevOps</div>
+                    <p>Git, VS Code, Figma, Excel, MS Word</p>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 92%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="item-title">Soft Skills</div>
+                    <p>Leadership, Team Collaboration, Communication, Project Management, Problem Solving</p>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 95%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Certifications Section -->
+        <div class="detail-card" style="grid-column: 1 / -1;">
+            <h3><i class="fas fa-award"></i> Certifications & Achievements</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                <div>
+                    <h4 style="color: #3498db; margin-bottom: 0.5rem;">Data Analytics</h4>
+                    <p style="color: #666;">Diploma with 'A' grade - 2023</p>
+                </div>
+                <div>
+                    <h4 style="color: #3498db; margin-bottom: 0.5rem;">Cisco</h4>
+                    <p style="color: #666;">Introduction to Modern AI - 2024</p>
+                </div>
+                <div>
+                    <h4 style="color: #3498db; margin-bottom: 0.5rem;">Skill India</h4>
+                    <p style="color: #666;">AI to be Acquire- 2024</p>
+                </div>
+                <div>
+                    <h4 style="color: #3498db; margin-bottom: 0.5rem;">IBM</h4>
+                    <p style="color: #666;">AI Fundamentals</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Hemalatha Viswanathan. All rights reserved. | <a href="resume-image.jpg" download style="color: white; text-decoration: underline;">Download Resume</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Resume image functionality
+        let currentScale = 1;
+        const minScale = 0.5;
+        const maxScale = 3;
+        const scaleStep = 0.2;
+        
+        // Pre-defined resume image URL
+        // Replace 'resume-image.jpg' with your actual resume image file
+        const resumeImageUrl = 'resume-image.jpg';
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const resumeImage = document.getElementById('resumeImage');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const zoomIndicator = document.getElementById('zoomIndicator');
+            
+            // Show loading spinner
+            loadingSpinner.style.display = 'block';
+            
+            // Set image source
+            resumeImage.src = resumeImageUrl;
+            
+            // Set up zoom indicator
+            updateZoomIndicator();
+            
+            // Add mouse wheel zoom
+            resumeImage.addEventListener('wheel', function(e) {
+                e.preventDefault();
+                if (e.deltaY < 0) {
+                    zoomIn();
+                } else {
+                    zoomOut();
+                }
+            });
+            
+            // Add pinch zoom for touch devices
+            let initialDistance = null;
+            resumeImage.addEventListener('touchstart', function(e) {
+                if (e.touches.length === 2) {
+                    initialDistance = getTouchDistance(e);
+                }
+            });
+            
+            resumeImage.addEventListener('touchmove', function(e) {
+                if (e.touches.length === 2 && initialDistance !== null) {
+                    e.preventDefault();
+                    const currentDistance = getTouchDistance(e);
+                    const scaleChange = currentDistance / initialDistance;
+                    
+                    if (scaleChange > 1.1) {
+                        zoomIn();
+                        initialDistance = currentDistance;
+                    } else if (scaleChange < 0.9) {
+                        zoomOut();
+                        initialDistance = currentDistance;
+                    }
+                }
+            });
+            
+            resumeImage.addEventListener('touchend', function() {
+                initialDistance = null;
+            });
+        });
+        
+        function getTouchDistance(e) {
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            return Math.sqrt(dx * dx + dy * dy);
+        }
+        
+        function imageLoaded() {
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            loadingSpinner.style.display = 'none';
+        }
+        
+        function imageError() {
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const resumeImage = document.getElementById('resumeImage');
+            loadingSpinner.style.display = 'none';
+            
+            // Show placeholder if image fails to load
+            resumeImage.style.display = 'none';
+            const wrapper = document.querySelector('.resume-image-wrapper');
+            wrapper.innerHTML += `
+                <div style="text-align: center; padding: 3rem; color: #666;">
+                    <i class="fas fa-file-alt" style="font-size: 3rem; margin-bottom: 1rem; color: #3498db;"></i>
+                    <h3>Resume Image Not Found</h3>
+                    <p>Please place your resume image file as "resume-image.jpg" in the same folder</p>
+                    <p style="font-size: 0.9rem; color: #999; margin-top: 1rem;">
+                        You can download a sample resume template <a href="#" onclick="downloadSampleResume()">here</a>
+                    </p>
+                </div>
+            `;
+        }
+        
+        function zoomIn() {
+            if (currentScale < maxScale) {
+                currentScale += scaleStep;
+                updateZoom();
+            }
+        }
+        
+        function zoomOut() {
+            if (currentScale > minScale) {
+                currentScale -= scaleStep;
+                updateZoom();
+            }
+        }
+        
+        function resetZoom() {
+            currentScale = 1;
+            updateZoom();
+        }
+        
+        function updateZoom() {
+            const resumeImage = document.getElementById('resumeImage');
+            resumeImage.style.transform = `scale(${currentScale})`;
+            resumeImage.style.transformOrigin = 'center';
+            updateZoomIndicator();
+        }
+        
+        function updateZoomIndicator() {
+            const zoomIndicator = document.getElementById('zoomIndicator');
+            const percentage = Math.round(currentScale * 100);
+            zoomIndicator.textContent = `${percentage}%`;
+            zoomIndicator.style.display = 'block';
+            
+            // Hide indicator after 2 seconds
+            clearTimeout(zoomIndicator.timeout);
+            zoomIndicator.timeout = setTimeout(() => {
+                zoomIndicator.style.display = 'none';
+            }, 2000);
+        }
+        
+        function downloadResume() {
+            const link = document.createElement('a');
+            link.href = resumeImageUrl;
+            link.download = 'Adeline_Palmerston_Resume.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show download confirmation
+            showNotification('Resume downloaded successfully!');
+        }
+        
+        function printResume() {
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Print Resume - Adeline Palmerston</title>
+                        <style>
+                            body { 
+                                margin: 0; 
+                                padding: 20px;
+                                font-family: Arial, sans-serif;
+                            }
+                            .print-header {
+                                text-align: center;
+                                margin-bottom: 20px;
+                                padding-bottom: 20px;
+                                border-bottom: 2px solid #3498db;
+                            }
+                            .print-header h1 {
+                                color: #2c3e50;
+                                margin-bottom: 5px;
+                            }
+                            .print-header p {
+                                color: #666;
+                            }
+                            img { 
+                                max-width: 100%; 
+                                height: auto;
+                                border: 1px solid #ddd;
+                                border-radius: 5px;
+                            }
+                            .print-footer {
+                                text-align: center;
+                                margin-top: 30px;
+                                padding-top: 20px;
+                                border-top: 1px solid #eee;
+                                color: #666;
+                                font-size: 0.9rem;
+                            }
+                            @media print {
+                                body { padding: 0; }
+                                .print-header { margin-bottom: 10px; }
+                                .print-footer { margin-top: 20px; }
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="print-header">
+                            <h1>Adeline Palmerston - Resume</h1>
+                            <p>Printed on ${new Date().toLocaleDateString()}</p>
+                        </div>
+                        <img src="${resumeImageUrl}" alt="Adeline Palmerston's Resume">
+                        <div class="print-footer">
+                            <p>&copy; ${new Date().getFullYear()} Adeline Palmerston. All rights reserved.</p>
+                            <p>Portfolio: www.adelinepalmerston.com | Email: adeline@example.com</p>
+                        </div>
+                        <script>
+                            window.onload = function() {
+                                window.print();
+                                window.onafterprint = function() {
+                                    window.close();
+                                }
+                            }
+                        <\/script>
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+        
+        function downloadSampleResume() {
+            // Create a sample resume image (in real scenario, this would be your actual resume)
+            const canvas = document.createElement('canvas');
+            canvas.width = 800;
+            canvas.height = 1000;
+            const ctx = canvas.getContext('2d');
+            
+            // Draw a sample resume
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw header
+            ctx.fillStyle = '#3498db';
+            ctx.fillRect(0, 0, canvas.width, 100);
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 24px Arial';
+            ctx.fillText('ADELINE PALMERSTON', 50, 50);
+            ctx.font = '16px Arial';
+            ctx.fillText('Web Developer & UI/UX Designer', 50, 75);
+            
+            // Draw content
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 18px Arial';
+            ctx.fillText('PROFESSIONAL EXPERIENCE', 50, 150);
+            
+            ctx.fillStyle = '#666';
+            ctx.font = '14px Arial';
+            ctx.fillText('Senior Frontend Developer | Tech Solutions Inc. | 2023-Present', 50, 180);
+            ctx.fillText('Web Developer | Digital Creations Agency | 2021-2023', 50, 210);
+            
+            // Add watermark
+            ctx.fillStyle = 'rgba(52, 152, 219, 0.1)';
+            ctx.font = 'bold 60px Arial';
+            ctx.fillText('SAMPLE RESUME', 150, 500);
+            
+            // Convert to data URL and download
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/jpeg');
+            link.download = 'Sample_Resume_Template.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification('Sample resume template downloaded!');
+        }
+        
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background-color: #27ae60;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+                max-width: 300px;
+            `;
+            
+            // Add keyframes for animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            notification.innerHTML = `
+                <i class="fas fa-check-circle" style="margin-right: 10px;"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

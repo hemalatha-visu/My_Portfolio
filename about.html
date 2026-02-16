@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Hemalatha Viswanathan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .about-hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .about-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        .about-section {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            color: #3498db;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f8ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            font-size: 1.5rem;
+        }
+        
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .info-card {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .info-card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .skills-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .skill-tag {
+            background-color: #e3f2fd;
+            color: #3498db;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            background-color: #3498db;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #3498db;
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            width: 45%;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+        
+        .timeline-content {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            border: 1px solid #f0f8ff;
+        }
+        
+        .timeline-year {
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: #3498db;
+            border-radius: 50%;
+            top: 0;
+            right: -38px;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #3498db;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -38px;
+            right: auto;
+        }
+        
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .hobby-card {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .hobby-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .hobby-card i {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+        
+        .hobby-card h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-cta {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+        }
+        
+        .contact-cta .btn {
+            margin-top: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .about-hero {
+                padding: 2rem 1rem;
+            }
+            
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-section {
+                padding: 1.5rem;
+            }
+            
+            .timeline:before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 60px;
+            }
+            
+            .timeline-dot {
+                left: 21px !important;
+                right: auto;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .skills-showcase {
+                grid-template-columns: 1fr;
+            }
+            
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Hemalatha Viswanathan</a>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link active">About Me</a></li>
+                <li><a href="skills.html" class="nav-link">Skills</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="resume.html" class="nav-link">Resume</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="about-container">
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <h1>About Me</h1>
+            <p>Passionate Web Developer & UI/UX Designer creating digital experiences that matter</p>
+        </section>
+
+        <!-- Introduction Section -->
+        <section class="about-section">
+            <h2 class="section-title"><i class="fas fa-user"></i> Introduction</h2>
+            <div class="intro-text">
+                <p>Hello! I'm <strong>Hemalatha Viswanathan</strong>, a passionate and dedicated web developer with over 3 years of experience in creating beautiful, functional, and user-friendly websites and applications.</p>
+                
+                <p>My journey in technology began during my computer applications studies at TACW, where I discovered my love for combining creativity with technical skills. Since then, I've worked on diverse projects ranging from e-commerce platforms to interactive web applications.</p>
+                
+                <p>I believe in writing clean, efficient code and creating designs that not only look great but also provide exceptional user experiences. My approach combines technical expertise with a deep understanding of user needs and business goals.</p>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                    <p>Villupuram</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                    <p>3 Years in Web Development</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                    <p>BCA Computer Applications, Theivanai Ammal College for Womens</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-rocket"></i> Status</h3>
+                    <p>Available for New Projects</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy Section -->
+        <section class="about-section">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> My Philosophy</h2>
+            <div class="intro-text">
+                <p>I approach every project with three core principles in mind:</p>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-code"></i> Clean Code</h3>
+                    <p>Writing maintainable, efficient, and well-documented code that stands the test of time.</p>
+                </div>
+    
+                <div class="info-card">
+                    <h3><i class="fas fa-bolt"></i> Performance</h3>
+                    <p>Optimizing for speed and efficiency to deliver fast, responsive applications.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Overview Section -->
+        <section class="about-section">
+            <h2 class="section-title"><i class="fas fa-cogs"></i> Technical Expertise</h2>
+            <p>Here are some of the key technologies I work with:</p>
+            
+            <div class="skills-showcase">
+                <div class="skill-tag">HTML5 & CSS3</div>
+                <div class="skill-tag">JavaScript (ES6+)</div>
+                <div class="skill-tag">Bootstrap</div>
+                <div class="skill-tag">Git & GitHub</div>
+                <div class="skill-tag">Figma</div>
+            </div>
+        </section>
+
+        <!-- Journey Timeline -->
+        <section class="about-section">
+            <h2 class="section-title"><i class="fas fa-road"></i> My Journey</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year"><i class="fas fa-calendar"></i> 2023 - 2026</div>
+                        <h3>Theivanai Ammal College For Womens</h3>
+                        <p>Earned Bachelor's degree in Computer Application. Specialized in web technologies.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year"><i class="fas fa-calendar"></i>2025</div>
+                        <h3>HCL via ESales</h3>
+                        <p>Intern as Web Developer. Built responsive websites, implemented SEO strategies, and improved my skills to next level</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year"><i class="fas fa-calendar"></i>2024</div>
+                        <h3>Software Logic Solutions</h3>
+                        <p> Frontend Developer as intern. Implemented Backend Connections with SQL.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year"><i class="fas fa-calendar"></i> 2023</div>
+                        <h3>Cloud Logic Solutions</h3>
+                        <p>Frontend Developer as Intern. implemented modern frameworks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hobbies & Interests -->
+        <section class="about-section">
+            <h2 class="section-title"><i class="fas fa-heart"></i> Beyond Coding</h2>
+            <p>When I'm not building websites, you can find me:</p>
+            
+            <div class="hobbies-grid">
+                <div class="hobby-card">
+                    <i class="fas fa-book-open"></i>
+                    <h4>Reading</h4>
+                    <p>Tech blogs & design books</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <i class="fas fa-hiking"></i>
+                    <h4>Hiking</h4>
+                    <p>Exploring nature trails</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <i class="fas fa-palette"></i>
+                    <h4>Mandala Art & Painting</h4>
+                    <p>Creating illustrations</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <i class="fas fa-gamepad"></i>
+                    <h4>Gaming</h4>
+                    <p>Strategy & puzzle games</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Cooking</h4>
+                    <p>Trying new recipes</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <i class="fas fa-headphones"></i>
+                    <h4>Music</h4>
+                    <p>Playing guitar & piano</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Values -->
+        <section class="about-section">
+            <h2 class="section-title"><i class="fas fa-star"></i> Personal Values</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-handshake"></i> Collaboration</h3>
+                    <p>I believe the best results come from teamwork and shared knowledge.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Continuous Learning</h3>
+                    <p>Always curious and eager to learn new technologies and methodologies.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-balance-scale"></i> Integrity</h3>
+                    <p>Honest communication and delivering on promises are my top priorities.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-bullseye"></i> Attention to Detail</h3>
+                    <p>Paying close attention to every aspect of a project for exceptional quality.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <div class="contact-cta">
+            <h3>Want to Work Together?</h3>
+            <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+            <a href="contact.html" class="btn">
+                <i class="fas fa-paper-plane"></i> Get In Touch
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Hemalatha Viswanathan. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Add animation to timeline items on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Set initial state and observe
+            timelineItems.forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(30px)';
+                item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(item);
+            });
+            
+            // Animate skill tags on hover
+            const skillTags = document.querySelectorAll('.skill-tag');
+            skillTags.forEach(tag => {
+                tag.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.05)';
+                });
+                
+                tag.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Animate hobby cards
+            const hobbyCards = document.querySelectorAll('.hobby-card');
+            hobbyCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('i');
+                    icon.style.transform = 'scale(1.2)';
+                    icon.style.transition = 'transform 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('i');
+                    icon.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
